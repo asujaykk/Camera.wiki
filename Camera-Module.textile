@@ -4,15 +4,21 @@ Prerequisite
 1. Opencv3
 2. urllib3
 IPCam test code
-``
+
 
 Jetson nano camera test (stereo camera test)
-`import cv2
+<pre><code># -*- coding: utf-8 -*-
+"""
+Created on Sun Jan 12 20:52:23 2020
+
+@author: AKHIL_KK
+"""
+
+import cv2
 import numpy as np
 import Camera.jetsonCam as jetCam
 cam1 = jetCam.jetsonCam()
 cam2 = jetCam.jetsonCam()
-
 
 cam1.open(sensor_id=1,
           sensor_mode=3,
@@ -29,15 +35,12 @@ cam2.open(sensor_id=0,
 
 cam1.start()
 cam2.start()
+
 first_run=True
 
 for i in range(100):
   ret1,frame1 = cam1.read()
   ret2,frame2 = cam2.read()
-
- 
-# resize image
-  
   if ret1 and ret2:
      if first_run:
        scale_percent = 60 # percent of original size
@@ -54,5 +57,7 @@ for i in range(100):
 cam1.stop()
 cam2.stop()
 cam1.release()
-cam2.release()`
+cam2.release()
+</code></pre>
+
 
