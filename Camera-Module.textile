@@ -1,5 +1,5 @@
 
-This module can be used for jetson nano camera (only CSI camera: stereo and single camera mode), IPCam.
+This module can be used for jetson nano camera (only CSI camera: stereo and single camera mode) and IPCam.
 Prerequisite
 1. Opencv3
 2. urllib3
