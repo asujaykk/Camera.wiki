@@ -4,7 +4,166 @@ Prerequisite
 1. Opencv3
 2. urllib3
 IPCam test code
+<pre><code>
+import cv2
+import Camera
+import Camera.IPCam as cam
+import time
 
+cam1=cam.IPCam("http://192.168.38.99:8080")
+
+cam1.A_setSensorControl(cam1.auto)
+cam1.A_setFocusMode(cam1.auto)
+
+
+print("get_frames")
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+    
+    
+print("zoom in")
+for i in range(100):
+    ret=cam1.setZoom(i)
+    print('zoom='+str(i)+'  return:'+str(ret))
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+
+print("zoom out")
+for i in range(100):
+    ret=cam1.setZoom(100-i)
+    print('zoom='+str(100-i)+'  return:'+str(ret))
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+    
+    
+print("quality out")
+for i in range(100):
+    ret=cam1.setQuality(100-i)
+    print('qual='+str(100-i)+'  return:'+str(ret))
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+
+print("quality in")
+for i in range(50):
+    ret=cam1.setQuality(i)
+    print('qual='+str(i)+'  return:'+str(ret))
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+
+cam1.A_setSensorControl(cam1.auto)
+cam1.A_setFocusMode(cam1.auto)    
+ 
+print("flash on")
+cam1.flashOn()
+
+time.sleep(5)
+
+print("flash off")
+cam1.flashOff()
+
+time.sleep(5)
+    
+print("focus on")
+cam1.focus()
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+
+print("focus in")
+for i in range(100):
+    cam1.A_setFocus(i)
+    print('focus='+str(i)+'  return:'+str(ret))
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+
+print("focus out")
+for i in range(100):
+    cam1.A_setFocus(100-i)
+    print('focus='+str(100-i)+'  return:'+str(ret))
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+
+
+print("focus mode auto")
+cam1.A_setFocusMode(cam1.auto)
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+    
+print("focus mode manual")
+cam1.A_setFocusMode(cam1.manual)
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+    
+print("focus mode macro")
+cam1.A_setFocusMode(cam1.macro)
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)  
+
+print("focus mode smooth")
+cam1.A_setFocusMode(cam1.smooth)
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+
+print("focus mode aggressive")
+cam1.A_setFocusMode(cam1.aggressive)
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+    
+print("focus off")
+cam1.noFocus()
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+    
+print("front cam")
+cam1.switchToFrontCam()
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)
+
+print("front rear cam")
+cam1.switchToRearCam()
+for i in range(100):
+    ret,img=cam1.getFrames()
+    if ret:
+        cv2.imshow("win2",img)
+    cv2.waitKey(1)</code></pre>
 
 Jetson nano camera test (stereo camera test)
 <pre><code># -*- coding: utf-8 -*-
